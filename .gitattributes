@@ -1,0 +1,18 @@
+# text files
+*.cs     text
+*.csproj text
+*.sln    text
+*.config text
+*.json   text
+*.html   text
+*.css    text
+*.js     text
+
+# binary dosyalar
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary

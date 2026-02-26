@@ -1,0 +1,25 @@
+# Visual Studio / .NET
+bin/
+obj/
+*.user
+*.suo
+*.vs/
+.vscode/
+*.db
+*.sqlite
+*.log
+
+# Rider
+.idea/
+
+# API ve web publish / build
+wwwroot/lib/
+publish/
+
+# NuGet
+*.nupkg
+packages/
+*.snupkg
+
+# JetBrains Rider
+.idea/
