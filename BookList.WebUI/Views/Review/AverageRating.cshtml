@@ -1,0 +1,23 @@
+﻿
+@{
+    ViewData["Title"] = "AverageRating";
+}
+@{
+    double rating = ViewBag.AverageRating ?? 0;
+    int fullStars = (int)Math.Floor(rating);
+}
+
+<div class="card shadow-sm rounded-4 p-4 text-center">
+    <h6>Average Rating</h6>
+    <div class="fs-3 text-warning">
+        @for (int i = 0; i < fullStars; i++)
+        {
+            <span>★</span>
+        }
+        @for (int i = fullStars; i < 5; i++)
+        {
+            <span class="text-secondary">★</span>
+        }
+    </div>
+    <strong>@rating / 5</strong>
+</div>

@@ -31,7 +31,7 @@ public class AppDbContext : DbContext
             .WithMany(b => b.Reviews)
             .HasForeignKey(r => r.BookId)
             .OnDelete(DeleteBehavior.Cascade);
-
+        modelBuilder.Entity<Book>().Property(B=>B.Price).HasPrecision(18,2);
 
         //Global filter:Soft Delete
         modelBuilder.Entity<Book>().HasQueryFilter(b => !b.IsDeleted);

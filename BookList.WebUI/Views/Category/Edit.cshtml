@@ -1,0 +1,26 @@
+﻿@using BookList.Application.Dtos.CategoryDtos
+@model UpdateCategoryDto
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h4 class="bg-lightpy-2">Edit</h4>
+<div class="row">
+    <div class="col-md-6 offset-3">
+        <form method="post">
+            <input type="hidden" asp-route-id="Id" />
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary">Update</button>
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+
+        </form>
+
+    </div>
+</div>

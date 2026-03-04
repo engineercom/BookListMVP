@@ -1,10 +1,8 @@
-using BookList.Application.Interfaces;
-using BookList.Application.Services;
+using BookList.API.Extensions;
 using BookList.Infrastructure.Context;
-using BookList.Infrastructure.Interfaces;
-using BookList.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
+using BookList.Infrastructure.Extensions;
+using BookList.Application.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,13 +16,24 @@ builder.Services.AddOpenApi();
 //swagger+api explorer
 builder.Services.AddSwaggerGen();
 builder.Services.AddEndpointsApiExplorer();
+//my extension
+builder.Services.AddInfrastructure();
+builder.Services.AddApplication();
 
-builder.Services.AddScoped(typeof(IRepository<>),typeof(GenericRepository<>));
-builder.Services.AddScoped<IBookRepository, BookRepository>();
-builder.Services.AddScoped<IBookService, BookService>();
+builder.Services.AddCors(options => {
+
+    options.AddPolicy("AllowWebUI",
+        policy => {
+            policy.WithOrigins("https://localhost:7039") //WebUI portu
+                .AllowAnyHeader()
+                .AllowAnyMethod();
+        
+        } );
+
+});
 
 var app = builder.Build();
-
+app.UseCors("AllowWebUI");
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {

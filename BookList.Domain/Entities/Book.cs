@@ -12,6 +12,7 @@ public class Book : BaseEntity
     public string? Description { get; set; }
     public bool IsRead { get; set; }
     public string Author { get; set; }= null!;
+    public decimal Price { get; set; }
 
 
     public int CategoryId { get; set; }

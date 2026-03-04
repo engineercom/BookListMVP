@@ -1,0 +1,32 @@
+﻿@using BookList.Application.Dtos.BookDtos
+@{
+    ViewData["Title"] = "Yeni Kitap";
+}
+
+@model CreateBookDto
+
+
+
+<h2>Yeni Kitap Ekle</h2>
+
+<form asp-action="Create" method="post">
+
+    <div class="mb-3">
+        <label>Kitap Adı</label>
+        <input asp-for="Title" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Yazar</label>
+        <input asp-for="Author" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Fiyat</label>
+        <input asp-for="Price" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+    <a asp-action="Index" class="btn btn-secondary">Geri</a>
+
+</form>

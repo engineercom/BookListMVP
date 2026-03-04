@@ -42,6 +42,10 @@ namespace BookList.Infrastructure.Migrations
                     b.Property<bool>("IsRead")
                         .HasColumnType("INTEGER");
 
+                    b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -64,6 +68,7 @@ namespace BookList.Infrastructure.Migrations
                             CreatedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             IsDeleted = false,
                             IsRead = true,
+                            Price = 0m,
                             Title = "Simyacı"
                         },
                         new
@@ -74,6 +79,7 @@ namespace BookList.Infrastructure.Migrations
                             CreatedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             IsDeleted = false,
                             IsRead = false,
+                            Price = 0m,
                             Title = "Körlük"
                         });
                 });

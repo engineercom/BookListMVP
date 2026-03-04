@@ -1,7 +1,26 @@
+using BookList.Application.Interfaces;
+using BookList.Application.Services;
+using BookList.Infrastructure.Interfaces;
+using BookList.Infrastructure.Repositories;
+using BookList.WebUI.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddHttpClient<BookApiService>(client =>
+{
+    client.BaseAddress = new Uri("https://localhost:7198/");//Api Adresi
+});
+builder.Services.AddHttpClient<CategoryApiService>(client =>
+{
+    client.BaseAddress = new Uri("https://localhost:7198/");
+});
+builder.Services.AddHttpClient<ReviewApiService>(client => 
+{
+    client.BaseAddress = new Uri("https://localhost:7198/");
+});
 
 var app = builder.Build();
 

@@ -1,0 +1,63 @@
+﻿@using BookList.Application.Dtos.BookDtos
+@using BookList.Application.Dtos.ReviewDtos
+@model ResponseBookDto
+@{
+    ViewData["Title"] = "Details";
+    int fullStars = (int)Model.AverageRating.GetValueOrDefault();
+}
+
+<table class="table"> 
+    <thead>
+        <tr>
+    <th>Kitap</th>
+    <th>Yazar</th>
+    <th>Fiyat</th>
+    <th>Yorum</th>
+    <th>Yorum List</th>
+  <tr/>
+    </thead>
+    <tbody>
+        <tr>
+            <td>@Model.Title</td>
+            <td>@Model.Author</td>
+            <td>@Model.Price ₺</td>
+            <td>
+                @for (int i = 1; i <= 5; i++)
+                {
+                    if (i <= fullStars)
+                    {
+                        <span style="color:gold">★</span>
+                    }
+                    else
+                    {
+                        <span class="color:lightgray">★</span>
+                    }
+                }
+
+            </td>
+            <td>@foreach (var item in (List<ResponseReviewDto>)ViewBag.Reviews)
+                {
+                    <li class="list-unstyled">@item.Comment</li>
+                }
+                </td>
+        </tr>
+    </tbody>
+</table>
+
+
+
+@* @if (Model.AverageRating is null)
+{
+    <p>Henüz değerlendirme yapılmamış.</p>
+
+}
+else
+{
+    
+<h4>
+        ⭐ @Model.AverageRating
+        <small>(@Model.ReviewCount yorum)</small>
+</h4>
+
+}
+ *@

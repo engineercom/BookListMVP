@@ -1,0 +1,44 @@
+﻿@using BookList.Application.Dtos.BookDtos
+@model IEnumerable<ResponseBookDto>
+@{
+    ViewData["Title"] = "Index";
+}
+
+<form asp-action="Search" method="post">
+    <input type="text"  name="author" placeholder="Yazar ara"/>
+    <button type="submit" class="btn btn-outline-primary">Ara</button>
+</form>
+
+<table class="table"> 
+    <thead>
+        <tr>
+            <th>Kitap</th>
+            <th>Yazar</th>
+            <th>Puan</th>
+            <th>Yorum</th>
+            <th>Detail</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+           <tr>
+               <td>@book.Title</td>
+               <td>@book.Author</td>
+               <td>@if(book.AverageRating is null)
+                    {
+                        <span class="text-muted">Henüz puan yok</span>
+                    }
+                    else
+                    {
+                        <span>⭐  @book.AverageRating</span>
+                    }
+                </td>
+                <td>@book.ReviewCount</td>
+                <td><a class="btn btn-sm btn-primary" asp-action="Details" asp-route-id="@book.Id">Detail</a></td>
+           </tr> 
+        }
+    </tbody>
+
+</table>
+
