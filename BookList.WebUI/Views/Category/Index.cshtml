@@ -1,0 +1,39 @@
+﻿@using BookList.Application.Dtos.CategoryDtos
+@model IEnumerable<ResponseCategoryDto>
+
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<h4 class="bg-light py-2">Category List</h4>
+<a class="btn btn-success btn-sm rounded-1 mb-1" asp-action="Create"> Create</a>
+<table class="table table-bordered">
+    
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Details</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id"
+                       class="btn btn-sm btn-info">
+                        View
+                    </a>
+                </td>
+                <td><a class="btn btn-sm btn-primary" asp-action="Edit"asp-route-id="@item.Id">Edit</a> |
+                    <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                    
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

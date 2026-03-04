@@ -12,9 +12,11 @@
 <table class="table"> 
     <thead>
         <tr>
-            <th>Başlık</th>
+            <th>Kitap</th>
             <th>Yazar</th>
-         @*    <th>Sayfa</th> *@
+            <th>Puan</th>
+            <th>Yorum</th>
+            <th>Detail</th>
         </tr>
     </thead>
     <tbody>
@@ -23,7 +25,17 @@
            <tr>
                <td>@book.Title</td>
                <td>@book.Author</td>
-              @*  <td>@book.PageCount</td> *@
+               <td>@if(book.AverageRating is null)
+                    {
+                        <span class="text-muted">Henüz puan yok</span>
+                    }
+                    else
+                    {
+                        <span>⭐  @book.AverageRating</span>
+                    }
+                </td>
+                <td>@book.ReviewCount</td>
+                <td><a class="btn btn-sm btn-primary" asp-action="Details" asp-route-id="@book.Id">Detail</a></td>
            </tr> 
         }
     </tbody>

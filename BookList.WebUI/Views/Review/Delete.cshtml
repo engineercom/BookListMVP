@@ -1,0 +1,20 @@
+﻿@using BookList.Application.Dtos.ReviewDtos
+@model ResponseReviewDto
+@{
+    ViewData["Title"] = "Delete";
+}
+
+
+
+
+<h2>Review Sil</h2>
+
+<div class="alert alert-danger">
+    <strong>@Model.Comment</strong> adlı kategoriyi silmek istediğinize emin misiniz?
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>

@@ -2,6 +2,7 @@
 using BookList.Application.Interfaces;
 using BookList.Domain.Entities;
 using BookList.Infrastructure.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 
 namespace BookList.Application.Services;
@@ -21,7 +22,8 @@ public class BookService : IBookService
         Title= createBookDto.Title,
         Author= createBookDto.Author,
         CategoryId= createBookDto.CategoryId,
-        IsRead=false
+        IsRead=false,
+        Price= createBookDto.Price
          };
 
         await _bookRepository.AddAsync(book);
@@ -30,7 +32,7 @@ public class BookService : IBookService
 
     public async Task DeleteAsync(int id)
     {
-       var book=await  _bookRepository.GetByIdAsync(id);
+       var book= await _bookRepository.GetByIdAsync(id);
         if (book == null)
         {
             return;
@@ -40,28 +42,56 @@ public class BookService : IBookService
 
     public async Task<IEnumerable<ResponseBookDto>> FindByAuthorAsync(string author)
     {
-        var books=await  _bookRepository.FindAsync(b => b.Author.ToLower().Contains(author.ToLower()));
-        return books.Select(book => new ResponseBookDto(book.Id, book.Title, book.IsRead, book.Author, book.CategoryId))
-            .ToList();
+    
+        return await _bookRepository.Find(b=>b.Author.ToLower().Contains(author.ToLower()) ).Select(book => new ResponseBookDto(
+            book.Id, 
+            book.Title,
+            book.IsRead,
+            book.Author, 
+            book.CategoryId,
+            book.Price,
+            book.Reviews.Any() ? Math.Round(book.Reviews.Average(r => r.Rating)) : null,
+            book.Reviews.Count()
+            ))
+            .ToListAsync();
     }
 
     public async Task<IEnumerable<ResponseBookDto>> GetAllAsync()
     {
-        var books=await _bookRepository.GetAllAsync();
-        var responseBookDtos = books.Select(book => new ResponseBookDto(book.Id, book.Title, book.IsRead, book.Author, book.CategoryId));
-          
+       
+        return await _bookRepository.GetAll().Select(book=>new ResponseBookDto(
+            
+            book.Id, 
+            book.Title,
+            book.IsRead, book.Author,
+            book.CategoryId, 
+            book.Price,
+            book.Reviews.Any() 
+            ? Math.Round(book.Reviews.Average(r => r.Rating))
+            : null,
+            book.Reviews.Count()
+            ))
+            .ToListAsync();
 
-       return responseBookDtos;
     }
 
     public async Task<ResponseBookDto> GetByIdAsync(int id)
     {
-        var book=await  _bookRepository.GetByIdAsync(id);
+        var book=await _bookRepository.GetByIdAsync(id);
         if (book == null)
         {
             throw new Exception("Book not found");
         }
-        var responseBookDto = new ResponseBookDto(book.Id, book.Title, book.IsRead, book.Author, book.CategoryId);
+        var responseBookDto = new ResponseBookDto(
+            book.Id,
+            book.Title,
+            book.IsRead,
+            book.Author,
+            book.CategoryId,
+            book.Price,
+            book.Reviews.Any()?Math.Round(book.Reviews.Average(r=>r.Rating)):null,
+            book.Reviews.Count()
+            );
        
         return responseBookDto;
 
@@ -69,7 +99,7 @@ public class BookService : IBookService
 
     public async Task UpdateAsync(UpdateBookDto updateBookDto)
     {
-        var book =await  _bookRepository.GetByIdAsync(updateBookDto.Id);
+        var book =await _bookRepository.GetByIdAsync(updateBookDto.Id);
         if (book == null)
         {
             return;

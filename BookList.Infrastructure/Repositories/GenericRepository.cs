@@ -29,14 +29,14 @@ public class GenericRepository<T> : IRepository<T> where T : class
         await _unitOfWork.SaveChangesAsync();
     }
 
-    public async Task<IEnumerable<T>> FindAsync(Expression<Func<T, bool>> predicate)
+    public   IQueryable<T> Find(Expression<Func<T, bool>> predicate)
     {
-        return await _dbSet.Where(predicate).ToListAsync();
+        return _dbSet.Where(predicate);
     }
 
-    public async Task<IEnumerable<T>> GetAllAsync()
+    public  IQueryable<T> GetAll()
     {
-        return await _dbSet.ToListAsync();
+        return _dbSet;
     }
 
     public async Task<T?> GetByIdAsync(int id)
